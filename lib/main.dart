@@ -14,7 +14,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
      
-      home: Splash(),
+      home: SplashScreen(),
       debugShowCheckedModeBanner: false,
     );
   }
