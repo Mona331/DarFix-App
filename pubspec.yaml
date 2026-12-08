@@ -41,6 +41,8 @@ dependencies:
   intl: ^0.20.3
   image_picker: ^1.2.4
   google_fonts: ^8.2.1
+  rive: ^0.14.11
+  lottie: ^3.7.0
 
 dev_dependencies:
   flutter_test:
@@ -67,6 +69,7 @@ flutter:
   assets:
     - assets/images/
     - assets/animations/
+    - assets/lottie/
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

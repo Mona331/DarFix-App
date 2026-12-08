@@ -1,10 +1,9 @@
+
 import 'package:darfix1/screens/signup.dart';
 import 'package:darfix1/theme/theme.dart';
 import 'package:flutter/material.dart';
-// import 'package:monix/screens/home.dart';
-// import 'package:monix/login.dart';
-// import 'package:monix/colors/colors.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:lottie/lottie.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -14,208 +13,206 @@ class OnboardingScreen extends StatefulWidget {
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
-  PageController pageController = PageController();
+  final PageController pageController = PageController();
+
   int currentPage = 0;
+
+  final int totalPages = 2;
+
+  void nextPage() {
+    if (currentPage < totalPages - 1) {
+      pageController.nextPage(
+        duration: const Duration(milliseconds: 400),
+        curve: Curves.easeInOut,
+      );
+    } else {
+      goToSignUp();
+    }
+  }
+
+  void goToSignUp() {
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (context) => SignUpScreen(),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    pageController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: Column(
-        children: [
-          Expanded(
-            child: PageView(
-              controller: pageController,
-              onPageChanged: (index) {
-                setState(() {
-                  currentPage = index;
-                });
-              },
-              children: [
-                buildPage(
-                  imgpath: 'assets/images/page1.png',
-                  title: "Lost in English?",
-                  description: "Find your perfect starting point",
-                  color: Colors.white,
-
-                  //icon: Icons.home,
-                ),
-                buildPage(
-                  imgpath: 'assets/images/page2.png',
-                  title: "Your AI English Guide",
-                  description: "Discover your level and learn your way",
-                  color: Colors.white,
-
-                  //icon: Icons.touch_app,
-                ),
-                buildPage(
-                  imgpath: 'assets/images/page3.png',
-                  title: "Learn. Practice. Improve.",
-                  description: "Words, sounds, and quizzes made easy",
-                  color: Colors.white,
-
-                  // icon: Icons.speed,
-                ),
-                buildPage(
-                  imgpath: 'assets/images/page4.png',
-                  title: "Start Your Journey",
-                  description: "Take the test and unlock your level",
-                  color: Colors.white,
-
-                  // icon: Icons.rocket_launch,
-                ),
-              ],
-            ),
-          ),
-
-          SizedBox(height: 20),
-
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-
-            children: List.generate(4, (index) {
-              return Container(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.horizontal(
-                    left: Radius.circular(12),
-                    right: Radius.circular(12),
-                  ),
-                ),
-                child: Container(
-                  margin: EdgeInsets.symmetric(horizontal: 4),
-                  width: 10,
-                  height: 10,
-
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: currentPage == index
-                        ? lightColorScheme.primary
-                        : Colors.grey,
-                  ),
-                ),
-              );
-            }),
-          ),
-
-          SizedBox(height: 30),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 30),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-
-              children: [
-                currentPage == 3
-                    ? SizedBox()
+      body: SafeArea(
+        child: Column(
+          children: [
+            // Skip Button
+            Align(
+              alignment: Alignment.centerRight,
+              child: Padding(
+                padding: const EdgeInsets.only(right: 20, top: 10),
+                child: currentPage == totalPages - 1
+                    ? const SizedBox(height: 40)
                     : TextButton(
-                        style: TextButton.styleFrom(
-                          backgroundColor: lightColorScheme.primary,
-                          foregroundColor: Colors.white,
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 20,
-                            vertical: 10,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
+                        onPressed: goToSignUp,
+                        child: Text(
+                          'Skip',
+                          style: GoogleFonts.lora(
+                            fontSize: 16,
+                            color: lightColorScheme.primary,
                           ),
                         ),
-                        onPressed: () {
-                          pageController.jumpToPage(3);
-                        },
-                        child: Text("Skip"),
                       ),
+              ),
+            ),
 
-                TextButton(
-                  style: TextButton.styleFrom(
+            // Onboarding Pages
+            Expanded(
+              child: PageView(
+                controller: pageController,
+                onPageChanged: (index) {
+                  setState(() {
+                    currentPage = index;
+                  });
+                },
+                children: [
+                  buildPage(
+                    imgpath: 'assets/lottie/location.json',
+                    title: 'Find Services Near You',
+                    description:
+                        'Discover trusted professionals around your location.',
+                  ),
+
+                  buildPage(
+                    imgpath: 'assets/lottie/Booking confirmation.json',
+                    title: 'Book with Confidence',
+                    description:
+                        'Choose your service and enjoy an easy booking experience.',
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // Page Indicators
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: List.generate(totalPages, (index) {
+                return AnimatedContainer(
+                  duration: const Duration(milliseconds: 300),
+                  margin: const EdgeInsets.symmetric(horizontal: 4),
+                  width: currentPage == index ? 25 : 8,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    color: currentPage == index
+                        ? lightColorScheme.primary
+                        : Colors.grey.shade300,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                );
+              }),
+            ),
+
+            const SizedBox(height: 30),
+
+            // Next / Get Started Button
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 30),
+              child: SizedBox(
+                width: double.infinity,
+                height: 52,
+                child: ElevatedButton(
+                  onPressed: nextPage,
+                  style: ElevatedButton.styleFrom(
                     backgroundColor: lightColorScheme.primary,
                     foregroundColor: Colors.white,
-                    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                    elevation: 0,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-                  onPressed: () async {
-                    if (currentPage == 3) {
-                      // final prefs = await SharedPreferences.getInstance();
-                      // prefs.setBool('onboarding', true);
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(builder: (context) => SignUpScreen()),
-                      );
-                      // Home لاحقًا
-                    } else {
-                      pageController.nextPage(
-                        duration: Duration(milliseconds: 300),
-                        curve: Curves.ease,
-                      );
-                    }
-                  },
-                  child: Text(currentPage == 3 ? "Get Started" : "Next"),
+                  child: Text(
+                    currentPage == totalPages - 1
+                        ? 'Get Started'
+                        : 'Next',
+                    style: GoogleFonts.lora(
+                      fontSize: 17,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
-              ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 }
 
+// Onboarding Page Widget
 Widget buildPage({
+  required String imgpath,
   required String title,
   required String description,
-  required Color color,
-  // required IconData icon,
-  required String imgpath,
 }) {
-  // return Container(
-  //   color: color,
-  //   child: Column(
-  //     mainAxisAlignment: MainAxisAlignment.center,
-  //     children: [
-  //       Image.asset(imgpath, height: 100, width: 100),
-  //       // Icon(icon, size: 100, color: Colors.white),
-  //       SizedBox(height: 20),
-  //       Text(
-  //         title,
-  //         style: TextStyle(
-  //           fontSize: 28,
-  //           color: Colors.white,
-  //           fontWeight: FontWeight.bold,
-  //         ),
-  //       ),
-  //       SizedBox(height: 10),
-  //       Text(
-  //         description,
-  //         style: TextStyle(fontSize: 16, color: Colors.white70),
-  //         textAlign: TextAlign.center,
-  //       ),
-  //     ],
-  //   ),
-  // );
-  return Container(
-    color: color,
+  return Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 20),
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Image.asset(imgpath, height: 300, width: 300),
-        // Icon(icon, size: 100, color: Colors.white),
-        SizedBox(height: 20),
+        // Lottie Animation
+        Lottie.asset(
+          imgpath,
+          height: 300,
+          width: 300,
+          fit: BoxFit.contain,
+          repeat: true,
+          errorBuilder: (context, error, stackTrace) {
+            return const SizedBox(
+              height: 300,
+              child: Center(
+                child: Icon(
+                  Icons.animation,
+                  size: 70,
+                  color: Colors.grey,
+                ),
+              ),
+            );
+          },
+        ),
+
+        const SizedBox(height: 25),
+
+        // Title
         Text(
           title,
+          textAlign: TextAlign.center,
           style: GoogleFonts.lora(
-            fontSize: 28,
+            fontSize: 25,
             color: lightColorScheme.primary,
             fontWeight: FontWeight.bold,
           ),
         ),
-        SizedBox(height: 10),
+
+        const SizedBox(height: 12),
+
+        // Description
         Text(
           description,
+          textAlign: TextAlign.center,
           style: GoogleFonts.lora(
             fontSize: 16,
-            color: lightColorScheme.primary,
+            color: Colors.grey.shade600,
+            height: 1.6,
           ),
-          textAlign: TextAlign.center,
         ),
       ],
     ),

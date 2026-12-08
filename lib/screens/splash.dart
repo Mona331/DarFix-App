@@ -1,3 +1,5 @@
+import 'package:darfix1/screens/onboardingScreen.dart';
+//import 'package:darfix1/screens/signin.dart';
 import 'package:flutter/material.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -134,6 +136,14 @@ class _SplashScreenState extends State<SplashScreen>
           ),
         );
     controller.forward();
+    controller.addStatusListener((status) {
+      if (status == AnimationStatus.completed) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const OnboardingScreen()),
+        );
+      }
+    });
   }
 
   Widget logoPart(String name, Animation<double> animation) {
