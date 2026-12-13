@@ -29,7 +29,7 @@ class _SplashScreenState extends State<SplashScreen>
 
     controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 4500),
+      duration: const Duration(milliseconds: 3000),
     );
 
     houseAnimation = CurvedAnimation(
