@@ -70,7 +70,7 @@ class _SplashScreenState extends State<SplashScreen>
     // Hammer movement
     hammerRotation =
         TweenSequence<double>([
-          // رفع المطرقة للخلف
+           //to behind
           TweenSequenceItem(
             tween: Tween(
               begin: 0.0,
@@ -79,7 +79,7 @@ class _SplashScreenState extends State<SplashScreen>
             weight: 25,
           ),
 
-          // ضربة سريعة للأسفل
+          //to below
           TweenSequenceItem(
             tween: Tween(
               begin: -0.30,
@@ -88,10 +88,10 @@ class _SplashScreenState extends State<SplashScreen>
             weight: 15,
           ),
 
-          // ارتداد المطرقة
+          //  bounce
           TweenSequenceItem(tween: Tween(begin: 0.15, end: 0.06), weight: 15),
 
-          // العودة إلى الوضع الأصلي
+          //  to original position
           TweenSequenceItem(
             tween: Tween(
               begin: 0.06,

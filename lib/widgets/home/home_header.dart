@@ -2,14 +2,12 @@ import 'package:flutter/material.dart';
 
 class HomeHeader extends StatelessWidget {
   final TextEditingController searchController;
-  final VoidCallback? onNotificationTap;
-  final VoidCallback? onFilterTap;
+  final Function(String) onMessage;
 
   const HomeHeader({
     super.key,
     required this.searchController,
-    this.onNotificationTap,
-    this.onFilterTap,
+    required this.onMessage,
   });
 
   static const Color pineGreen = Color(0xFF01796F);
@@ -26,29 +24,39 @@ class HomeHeader extends StatelessWidget {
           bottomRight: Radius.circular(28),
         ),
       ),
+
       child: Column(
         children: [
+
           // Location and Notifications
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
+
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
                     'Your Location',
-                    style: TextStyle(color: Colors.white70, fontSize: 12),
+                    style: TextStyle(
+                      color: Colors.white70,
+                      fontSize: 12,
+                    ),
                   ),
 
                   const SizedBox(height: 6),
 
-                  Row(
+                  const Row(
                     children: [
-                      const Icon(Icons.location_on, color: mustard, size: 20),
+                      Icon(
+                        Icons.location_on,
+                        color: mustard,
+                        size: 20,
+                      ),
 
-                      const SizedBox(width: 5),
+                      SizedBox(width: 5),
 
-                      const Text(
+                      Text(
                         'Aden, Yemen',
                         style: TextStyle(
                           color: Colors.white,
@@ -57,9 +65,9 @@ class HomeHeader extends StatelessWidget {
                         ),
                       ),
 
-                      const SizedBox(width: 5),
+                      SizedBox(width: 5),
 
-                      const Icon(
+                      Icon(
                         Icons.keyboard_arrow_down,
                         color: Colors.white,
                       ),
@@ -68,14 +76,17 @@ class HomeHeader extends StatelessWidget {
                 ],
               ),
 
-              // Notification Button
               Container(
                 decoration: BoxDecoration(
                   color: Colors.white.withOpacity(0.15),
                   borderRadius: BorderRadius.circular(12),
                 ),
+
                 child: IconButton(
-                  onPressed: onNotificationTap,
+                  onPressed: () {
+                    onMessage('No new notifications');
+                  },
+
                   icon: const Icon(
                     Icons.notifications_none_rounded,
                     color: Colors.white,
@@ -88,9 +99,10 @@ class HomeHeader extends StatelessWidget {
 
           const SizedBox(height: 25),
 
-          // Search Bar and Filter
+          // Search Bar
           Row(
             children: [
+
               Expanded(
                 child: Container(
                   height: 50,
@@ -98,17 +110,28 @@ class HomeHeader extends StatelessWidget {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
                   ),
+
                   child: TextField(
                     controller: searchController,
+
                     decoration: InputDecoration(
                       hintText: 'Search for services...',
+
                       hintStyle: TextStyle(
                         color: Colors.grey.shade500,
                         fontSize: 14,
                       ),
-                      prefixIcon: const Icon(Icons.search, color: pineGreen),
+
+                      prefixIcon: const Icon(
+                        Icons.search,
+                        color: pineGreen,
+                      ),
+
                       border: InputBorder.none,
-                      contentPadding: const EdgeInsets.symmetric(vertical: 15),
+
+                      contentPadding: const EdgeInsets.symmetric(
+                        vertical: 15,
+                      ),
                     ),
                   ),
                 ),
@@ -119,13 +142,21 @@ class HomeHeader extends StatelessWidget {
               Container(
                 height: 50,
                 width: 50,
+
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(12),
                 ),
+
                 child: IconButton(
-                  onPressed: onFilterTap,
-                  icon: const Icon(Icons.tune_rounded, color: pineGreen),
+                  onPressed: () {
+                    onMessage('Filters coming soon!');
+                  },
+
+                  icon: const Icon(
+                    Icons.tune_rounded,
+                    color: pineGreen,
+                  ),
                 ),
               ),
             ],

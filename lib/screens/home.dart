@@ -35,7 +35,8 @@ class _HomeState extends State<Home> {
       'rating': '4.8',
       'category': 'Cleaning',
       'price': 'From \$25',
-      'icon': Icons.cleaning_services,
+      //'icon': Icons.cleaning_services,
+      'image':'assets/images/cleaning.jpg',
       'color': Color(0xFFE1F1ED),
     },
     {
@@ -43,7 +44,8 @@ class _HomeState extends State<Home> {
       'rating': '4.9',
       'category': 'Plumbing',
       'price': 'From \$30',
-      'icon': Icons.plumbing,
+      //'icon': Icons.plumbing,
+      'image': 'assets/images/plumbing.jpg',
       'color': Color(0xFFFFF1D0),
     },
     {
@@ -51,7 +53,8 @@ class _HomeState extends State<Home> {
       'rating': '4.7',
       'category': 'Electrical',
       'price': 'From \$20',
-      'icon': Icons.electrical_services,
+      //'icon': Icons.electrical_services,
+      'image': 'assets/images/electrical.jpg',
       'color': Color(0xFFE8EDFF),
     },
   ];
@@ -63,21 +66,24 @@ class _HomeState extends State<Home> {
       'service': 'Plumbing Specialist',
       'rating': '4.9',
       'distance': '1.2 km away',
-      'icon': Icons.person,
+     // 'icon': Icons.person,
+     'image': 'assets/images/man1.jpg',
     },
     {
       'name': 'Ali Hassan',
       'service': 'Electrical Technician',
       'rating': '4.8',
       'distance': '2.5 km away',
-      'icon': Icons.person,
+      //'icon': Icons.person,
+       'image': 'assets/images/man2.jpg',
     },
     {
       'name': 'Omar Saleh',
       'service': 'Home Cleaning',
       'rating': '4.7',
       'distance': '3.0 km away',
-      'icon': Icons.person,
+      //'icon': Icons.person,
+       'image': 'assets/images/man3.jpg',
     },
   ];
 
@@ -654,7 +660,7 @@ class _HomeState extends State<Home> {
                       Expanded(
                         child: Container(
                           width: double.infinity,
-
+                           clipBehavior: Clip.antiAlias,
                           decoration: BoxDecoration(
                             color: service['color'],
                             borderRadius: const BorderRadius.vertical(
@@ -664,11 +670,10 @@ class _HomeState extends State<Home> {
 
                           child: Stack(
                             children: [
-                              Center(
-                                child: Icon(
-                                  service['icon'],
-                                  color: pineGreen,
-                                  size: 65,
+                              Positioned.fill(
+                                child: Image.asset(
+                                  service['image'],
+                                  fit: BoxFit.cover,
                                 ),
                               ),
 
@@ -720,7 +725,7 @@ class _HomeState extends State<Home> {
 
                                   icon: const Icon(
                                     Icons.favorite_border,
-                                    color: pineGreen,
+                                    color: mustard,
                                   ),
                                 ),
                               ),
@@ -801,7 +806,7 @@ class _HomeState extends State<Home> {
                 margin: const EdgeInsets.only(bottom: 12),
 
                 padding: const EdgeInsets.all(13),
-
+                clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(15),
@@ -818,16 +823,30 @@ class _HomeState extends State<Home> {
                 child: Row(
                   children: [
                     // Provider Avatar
+                    // Provider Image
                     Container(
                       height: 60,
                       width: 60,
+                      clipBehavior: Clip.antiAlias,
 
                       decoration: BoxDecoration(
                         color: pineGreen.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(13),
                       ),
 
-                      child: Icon(provider['icon'], color: pineGreen, size: 35),
+                      child: Image.asset(
+                        provider['image'],
+                        fit: BoxFit.cover,
+                        cacheWidth: 120,
+
+                        errorBuilder: (context, error, stackTrace) {
+                          return const Icon(
+                            Icons.person,
+                            color: pineGreen,
+                            size: 35,
+                          );
+                        },
+                      ),
                     ),
 
                     const SizedBox(width: 13),
@@ -975,11 +994,11 @@ class _HomeState extends State<Home> {
         'activeIcon': Icons.calendar_month,
         'label': 'Bookings',
       },
-      {
-        'icon': Icons.chat_bubble_outline,
-        'activeIcon': Icons.chat_bubble,
-        'label': 'Chat',
-      },
+      // {
+      //   'icon': Icons.chat_bubble_outline,
+      //   'activeIcon': Icons.chat_bubble,
+      //   'label': 'Chat',
+      // },
       {
         'icon': Icons.person_outline,
         'activeIcon': Icons.person,
