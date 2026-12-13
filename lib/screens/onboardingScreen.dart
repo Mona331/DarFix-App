@@ -18,7 +18,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   int currentPage = 0;
 
-  final int totalPages = 2;
+  final int totalPages = 3;
 
   void nextPage() {
     if (currentPage < totalPages - 1) {
@@ -29,6 +29,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     } else {
       goToRoleSelection();
     }
+  }
+  void skipToLastPage() {
+    pageController.animateToPage(
+      totalPages - 1,
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.easeInOut,
+    );
   }
 
   // void goToSignUp() {
@@ -67,7 +74,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 child: currentPage == totalPages - 1
                     ? const SizedBox(height: 40)
                     : TextButton(
-                        onPressed: goToRoleSelection,
+                        onPressed: skipToLastPage,
                         child: Text(
                           'Skip',
                           style: GoogleFonts.lora(
@@ -90,13 +97,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 },
                 children: [
                   buildPage(
+                    imgpath: 'assets/lottie/Home & Boiler Care.json',
+                    title: 'Everything Your Home Needs',
+                    description:
+                        'From small fixes to major repairs, find the right professional for every job.',
+                  ),
+
+                 buildPage(
                     imgpath: 'assets/lottie/location.json',
                     title: 'Find Services Near You',
                     description:
                         'Discover trusted professionals around your location.',
                   ),
-
-                  buildPage(
+                   buildPage(
                     imgpath: 'assets/lottie/Booking confirmation.json',
                     title: 'Book with Confidence',
                     description:
