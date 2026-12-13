@@ -1,4 +1,5 @@
 
+import 'package:darfix1/screens/roleSelectionScreen.dart' show RoleSelectionScreen;
 import 'package:darfix1/screens/signup.dart';
 import 'package:darfix1/theme/theme.dart';
 import 'package:flutter/material.dart';
@@ -26,16 +27,22 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         curve: Curves.easeInOut,
       );
     } else {
-      goToSignUp();
+      goToRoleSelection();
     }
   }
 
-  void goToSignUp() {
+  // void goToSignUp() {
+  //   Navigator.pushReplacement(
+  //     context,
+  //     MaterialPageRoute(
+  //       builder: (context) => SignUpScreen(),
+  //     ),
+  //   );
+  // }
+  void goToRoleSelection() {
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(
-        builder: (context) => SignUpScreen(),
-      ),
+      MaterialPageRoute(builder: (context) => const RoleSelectionScreen()),
     );
   }
 
@@ -60,7 +67,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 child: currentPage == totalPages - 1
                     ? const SizedBox(height: 40)
                     : TextButton(
-                        onPressed: goToSignUp,
+                        onPressed: goToRoleSelection,
                         child: Text(
                           'Skip',
                           style: GoogleFonts.lora(
